@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import type { Book, BookGroup } from "@/lib/books";
+import type { Book } from "@/lib/books";
 
 function BookRow({ book }: { book: Book }) {
   const stars =
@@ -35,27 +35,17 @@ function BookRow({ book }: { book: Book }) {
   );
 }
 
-export function Bookshelf({ groups }: { groups: BookGroup[] }) {
+export function Bookshelf({ books }: { books: Book[] }) {
   const [query, setQuery] = useState("");
   const term = query.trim().toLowerCase();
 
-  const filteredGroups = groups
-    .map((group) => ({
-      ...group,
-      books: group.books.filter((book) => {
-        if (!term) {
-          return true;
-        }
+  const visibleBooks = books.filter((book) => {
+    if (!term) {
+      return true;
+    }
 
-        return `${book.title} ${book.author}`.toLowerCase().includes(term);
-      }),
-    }))
-    .filter((group) => group.books.length > 0);
-
-  const visibleCount = filteredGroups.reduce(
-    (count, group) => count + group.books.length,
-    0,
-  );
+    return `${book.title} ${book.author}`.toLowerCase().includes(term);
+  });
 
   return (
     <>
@@ -81,7 +71,7 @@ export function Bookshelf({ groups }: { groups: BookGroup[] }) {
           />
         </label>
         <span className="shelf-count">
-          {visibleCount} {visibleCount === 1 ? "book" : "books"}
+          {visibleBooks.length} {visibleBooks.length === 1 ? "book" : "books"}
         </span>
       </div>
       <p className="disclosure">
@@ -89,24 +79,13 @@ export function Bookshelf({ groups }: { groups: BookGroup[] }) {
         this page are affiliate links.
       </p>
 
-      {filteredGroups.map((group) => (
-        <section className="shelf-group" key={group.year}>
-          <div className="shelf-year">
-            <h2>{group.year}</h2>
-            <span>
-              {group.books.length}{" "}
-              {group.books.length === 1 ? "book" : "books"}
-            </span>
-          </div>
-          <div className="book-list">
-            {group.books.map((book) => (
-              <BookRow key={book.title} book={book} />
-            ))}
-          </div>
-        </section>
-      ))}
+      <div className="book-list">
+        {visibleBooks.map((book) => (
+          <BookRow key={book.title} book={book} />
+        ))}
+      </div>
 
-      {visibleCount === 0 ? (
+      {visibleBooks.length === 0 ? (
         <p className="no-results is-visible">No books match that search.</p>
       ) : null}
     </>

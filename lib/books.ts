@@ -280,17 +280,3 @@ export const books: Book[] = [
     amazon: "https://www.amazon.in/s?k=sapiens+yuval+noah+harari",
   },
 ];
-
-export type BookGroup = {
-  year: number;
-  books: Book[];
-};
-
-export const bookGroups: BookGroup[] = Array.from(
-  new Set(books.map((book) => book.year)),
-)
-  .sort((a, b) => b - a)
-  .map((year) => ({
-    year,
-    books: books.filter((book) => book.year === year),
-  }));

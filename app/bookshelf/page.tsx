@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { Bookshelf } from "@/components/bookshelf";
-import { bookGroups } from "@/lib/books";
+import { books } from "@/lib/books";
 
 export const metadata: Metadata = {
   title: "Bookshelf",
@@ -24,7 +24,7 @@ export default function BookshelfPage() {
 
       <section className="page-body">
         <div className="wrap">
-          <Bookshelf groups={bookGroups} />
+          <Bookshelf books={books} />
         </div>
       </section>
     </main>

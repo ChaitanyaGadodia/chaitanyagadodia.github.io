@@ -606,27 +606,9 @@ button {
   color: var(--faint);
 }
 
-.shelf-year {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: clamp(40px, 6vw, 56px);
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--ink);
-}
-
-.shelf-year h2 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 1.5rem;
-  letter-spacing: -0.02em;
-}
-
-.shelf-year span {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--faint);
+.book-list {
+  margin-top: clamp(24px, 4vw, 32px);
+  border-top: 1px solid var(--ink);
 }
 
 .book {
@@ -702,8 +684,7 @@ button {
   border-color: var(--accent);
 }
 
-.book[hidden],
-.shelf-year[hidden] {
+.book[hidden] {
   display: none;
 }
 
